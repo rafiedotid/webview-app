@@ -1,9 +1,12 @@
 # Build Android — template WebView generik
 # Jalan otomatis setiap push ke branch main dan setiap tag (mis. v1.0).
-# Hasilnya: APK debug + AAB release (belum ditandatangani) sebagai artifact.
+# Hasilnya: APK debug + AAB release sebagai artifact.
+# AAB release DITANDATANGANI kalau 4 secret keystore sudah diisi di GitHub
+# (Settings > Secrets and variables > Actions): KEYSTORE_BASE64,
+# KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD. Kalau secret belum ada,
+# AAB tetap ter-build tapi belum ditandatangani.
 # Kalau push tag v* (mis. v1.0.0), hasil build juga ditambahkan ke Release
 # GitHub dengan nama tag itu, jadi APK/AAB bisa di-download dari halaman Releases.
-# Tidak butuh secret apa pun untuk build debug.
 name: Build Android
 
 permissions:
@@ -36,27 +39,21 @@ jobs:
       - name: Build APK debug
         run: gradle assembleDebug --stacktrace
 
-      - name: Build AAB release (belum ditandatangani)
-        run: gradle bundleRelease --stacktrace
+      # Menandatangani release: decode keystore dari Secret ke app/release.keystore.
+      # Hanya jalan kalau secret KEYSTORE_BASE64 sudah diisi.
+      - name: Siapkan keystore
+        if: env.KEYSTORE_BASE64 != ''
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > app/release.keystore
 
-      # --- Menandatangani release (OPSIONAL, lewati kalau belum perlu) ---
-      # Kalau mau AAB/APK release yang bisa diunggah ke Play Store, tambahkan
-      # 4 secret ini di GitHub: Settings > Secrets and variables > Actions:
-      #   KEYSTORE_BASE64    : isi file .keystore yang sudah di-encode base64
-      #                        (di komputer: base64 -w0 namafile.keystore)
-      #   KEYSTORE_PASSWORD  : password keystore
-      #   KEY_ALIAS          : alias key di dalam keystore
-      #   KEY_PASSWORD       : password key
-      # Lalu hapus tanda # pada langkah di bawah ini, dan tambahkan blok
-      # signingConfigs di app/build.gradle.kts (lihat README bagian
-      # "Menandatangani release"). Sampai langkah itu diaktifkan, AAB
-      # release di bawah ini tetap ter-build, tapi belum ditandatangani.
-      # - name: Tandatangani release
-      #   if: env.KEYSTORE_BASE64 != ''
-      #   env:
-      #     KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-      #   run: |
-      #     echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
+      - name: Build AAB release (ditandatangani kalau keystore ada)
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: gradle bundleRelease --stacktrace
 
       - name: Unggah APK debug
         uses: actions/upload-artifact@v4
