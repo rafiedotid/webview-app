@@ -62,6 +62,18 @@ android {
         buildConfig = true
     }
 
+    // Signing release — hanya aktif kalau 4 env var keystore tersedia
+    // (di GitHub Actions diisi dari Secrets, lihat workflow).
+    // Kalau env tidak ada, build release tetap jalan tanpa ditandatangani.
+    signingConfigs {
+        create("release") {
+            storeFile = file("release.keystore")
+            storePassword = System.getenv("KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("KEY_ALIAS")
+            keyPassword = System.getenv("KEY_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -69,6 +81,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            if (System.getenv("KEYSTORE_PASSWORD") != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
     compileOptions {
