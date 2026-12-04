@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File ini HANYA cadangan / pengingat.
+     Nilai utama (link, nama, package, warna, fitur) diatur di
+     app-config.properties di root proyek — ubah di sana saja.
+     Jangan menduplikasi nilai dari app-config.properties di file ini,
+     karena Gradle sudah menghasilkan resource yang sama saat build. -->
+<resources>
+    <!-- Pesan offline generik — dipakai halaman offline.html di assets. -->
+    <string name="config_note">Pengaturan utama ada di app-config.properties</string>
+</resources>

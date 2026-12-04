@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Teks aplikasi (Bahasa Indonesia).
+     CATATAN: app_name TIDAK ada di sini — nama aplikasi dihasilkan Gradle
+     dari APP_NAME di app-config.properties, supaya cukup ubah satu file. -->
+<resources>
+    <string name="choose_file">Pilih file</string>
+    <string name="download_started">Unduhan dimulai</string>
+    <string name="download_failed">Unduhan gagal</string>
+    <string name="offline_title">Tidak ada koneksi internet</string>
+    <string name="offline_message">Periksa koneksi internetmu, lalu coba lagi.</string>
+    <string name="retry">Coba lagi</string>
+</resources>

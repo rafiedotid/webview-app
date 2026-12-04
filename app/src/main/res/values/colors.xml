@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Warna tambahan. CATATAN: theme_color dan splash_background_color
+     TIDAK ada di sini — keduanya dihasilkan Gradle dari THEME_COLOR dan
+     SPLASH_BACKGROUND_COLOR di app-config.properties. -->
+<resources>
+    <color name="status_bar_night">#121212</color>
+    <color name="text_primary">#111111</color>
+    <color name="text_primary_night">#FFFFFF</color>
+</resources>
