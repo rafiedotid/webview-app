@@ -15,6 +15,15 @@
 <body>
   <h1>Tidak ada koneksi internet</h1>
   <p>Periksa koneksi internetmu, lalu coba lagi.</p>
-  <button onclick="location.reload()">Coba lagi</button>
+  <button onclick="retry()">Coba lagi</button>
+  <script>
+    function retry() {
+      // Muat ulang website asli lewat kode aplikasi, BUKAN reload halaman
+      // offline ini (location.reload() di sini hanya memuat ulang halaman
+      // offline itu sendiri, jadi tombolnya terasa tidak bisa diklik).
+      if (window.AndroidRetry) { window.AndroidRetry.retry(); }
+      else { history.back(); }
+    }
+  </script>
 </body>
 </html>
