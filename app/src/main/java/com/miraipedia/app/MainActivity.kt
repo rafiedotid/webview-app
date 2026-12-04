@@ -285,6 +285,13 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupPullToRefresh() {
         swipeRefresh.isEnabled = BuildConfig.ENABLE_PULL_TO_REFRESH
+        // PENTING: refresh hanya boleh jalan kalau WebView sudah mentok di
+        // paling atas. Tanpa ini, SwipeRefreshLayout merebut gesture scroll
+        // ke atas di tengah halaman, sehingga mau scroll balik ke atas
+        // malah jadi refresh terus.
+        swipeRefresh.setOnChildScrollUpCallback { _, _ ->
+            webView.canScrollVertically(-1)
+        }
         swipeRefresh.setOnRefreshListener {
             // Kalau yang tampil halaman offline, reload harus kembali ke
             // website asli, bukan memuat ulang halaman offline itu sendiri.
