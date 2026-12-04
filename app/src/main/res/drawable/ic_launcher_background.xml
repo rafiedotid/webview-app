@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Latar adaptive icon: putih, supaya gelembung biru dari logo terlihat.
+     Ganti warnanya di sini kalau ikon barumu butuh latar lain. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FFFFFF" />
+</shape>
