@@ -15,6 +15,7 @@ import android.view.View
 import android.webkit.CookieManager
 import android.webkit.DownloadListener
 import android.webkit.URLUtil
+import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
@@ -141,6 +142,18 @@ class MainActivity : AppCompatActivity() {
         }
         CookieManager.getInstance().setAcceptCookie(true)
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true)
+
+        // Bridge untuk tombol "Coba lagi" di halaman offline:
+        // memuat ulang website asli, bukan halaman offline itu sendiri.
+        webView.addJavascriptInterface(object {
+            @JavascriptInterface
+            fun retry() {
+                runOnUiThread {
+                    errorShown = false
+                    webView.loadUrl(BuildConfig.WEBVIEW_URL)
+                }
+            }
+        }, "AndroidRetry")
 
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(
@@ -272,7 +285,16 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupPullToRefresh() {
         swipeRefresh.isEnabled = BuildConfig.ENABLE_PULL_TO_REFRESH
-        swipeRefresh.setOnRefreshListener { webView.reload() }
+        swipeRefresh.setOnRefreshListener {
+            // Kalau yang tampil halaman offline, reload harus kembali ke
+            // website asli, bukan memuat ulang halaman offline itu sendiri.
+            if (webView.url?.startsWith("file:///android_asset/offline.html") == true) {
+                errorShown = false
+                webView.loadUrl(BuildConfig.WEBVIEW_URL)
+            } else {
+                webView.reload()
+            }
+        }
     }
 
     private fun setupBackButton() {
