@@ -1,0 +1,17 @@
+# Gradle / Android
+.gradle/
+local.properties
+*.iml
+.idea/
+build/
+app/build/
+**/build/
+*.apk
+*.aab
+# Keystore JANGAN pernah di-commit. Signing release dilakukan di
+# GitHub Actions lewat Secrets (lihat .github/workflows/android-build.yml).
+*.jks
+*.keystore
+# OS
+.DS_Store
+Thumbs.db
