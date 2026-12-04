@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout utama. PENTING — ATURAN STATUS BAR:
+     - Root memakai android:fitsSystemWindows="true" supaya WebView mulai
+       DI BAWAH status bar, bukan di baliknya.
+     - JANGAN ubah ini jadi false, JANGAN tambahkan flag fullscreen di
+       MainActivity. Status bar (jam, baterai, sinyal, notifikasi) WAJIB
+       tetap kelihatan. -->
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/swipeRefresh"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <WebView
+            android:id="@+id/webView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Layar splash: tampil saat aplikasi dibuka, hilang setelah
+             halaman selesai dimuat (lihat MainActivity). -->
+        <FrameLayout
+            android:id="@+id/splashView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/splash_background_color">
+
+            <ImageView
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/app_name"
+                android:src="@mipmap/ic_launcher" />
+
+        </FrameLayout>
+
+    </FrameLayout>
+
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
