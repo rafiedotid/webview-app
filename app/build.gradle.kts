@@ -29,12 +29,12 @@ android {
     // aplikasi yang ter-install benar-benar berubah saat config diubah.
     // Folder kode Kotlin (com/miraipedia/app) TIDAK perlu diganti.
     namespace = appId
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = appId
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
